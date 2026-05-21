@@ -39,49 +39,224 @@ python main.py
 
 ```
 PythonProject/
-├── main.py
-├── README.md
+│
+├── main.py                                  ← Punto de entrada del programa
 │
 ├── menu/
 │   ├── __init__.py
-│   └── menu.py                  <- clase Menu con gotoxy y Frame
-│
-├── blocks/
-│   ├── __init__.py
-│   ├── block_00_intro/
-│   │   ├── __init__.py
-│   │   ├── exercise_1.py
-│   │   ├── exercise_2.py
-│   │   ├── exercise_3.py
-│   │   └── menu.py
-│   ├── block_01_constructor/
-│   │   ├── __init__.py
-│   │   ├── exercise_1.py
-│   │   ├── exercise_2.py
-│   │   ├── exercise_3.py
-│   │   ├── exercise_4.py
-│   │   └── menu.py
-│   ├── block_02_variables/ ... block_17_mixins/
-│   └── exercises_AI.py          <- ejercicios propuestos por IA
+│   └── menu.py                              ← Clase Menu (gotoxy, Frame, ASCII)
 │
 ├── core/
 │   ├── __init__.py
-│   ├── app.py                   <- clase App, punto de entrada
-│   ├── colors.py                <- clase Color
-│   ├── constants.py             <- colores y clear() reutilizables
-│   ├── display.py               <- clase Display con gotoxy
-│   ├── navigator.py             <- clase Navigator
-│   └── mixins.py                <- PromedioMixin, ValidacionMixin, ExportarMixin
+│   ├── app.py                               ← Clase App, menú principal
+│   ├── colors.py                            ← Clase Color (constantes ANSI)
+│   ├── display.py                           ← Clase Display con gotoxy
+│   ├── navigator.py                         ← Clase Navigator (navegación entre ejercicios)
+│   ├── mixins.py                            ← PromedioMixin, ValidacionMixin, ExportarMixin
+│   └── decorators_ex13.py                   ← Decoradores reutilizables (bloque 13)
+│
+├── blocks/
+│   ├── __init__.py
+│   │
+│   ├── block_00_intro/
+│   │   ├── __init__.py
+│   │   ├── exercise_1.py                    ← Sistema de biblioteca con clases
+│   │   ├── exercise_2.py                    ← Clase Persona
+│   │   ├── exercise_3.py                    ← Clase vs objeto
+│   │   └── menu.py
+│   │
+│   ├── block_01_constructor/
+│   │   ├── __init__.py
+│   │   ├── exercise_1.py                    ← Clase Producto
+│   │   ├── exercise_2.py                    ← Validación de precio
+│   │   ├── exercise_3.py                    ← Estudiante con notas
+│   │   ├── exercise_4.py                    ← @classmethod
+│   │   └── menu.py
+│   │
+│   ├── block_02_variables/
+│   │   ├── __init__.py
+│   │   ├── exercise_1.py                    ← Tipos simples (int, float, str, bool, None)
+│   │   ├── exercise_2.py                    ← Tipos complejos (list, tuple, dict, set)
+│   │   ├── exercise_3.py                    ← Clase con str, list y dict
+│   │   └── menu.py
+│   │
+│   ├── block_03_operators/
+│   │   ├── __init__.py
+│   │   ├── exercise_1.py                    ← Operadores aritméticos
+│   │   ├── exercise_2.py                    ← == vs is
+│   │   ├── exercise_3.py                    ← Precedencia de operadores
+│   │   └── menu.py
+│   │
+│   ├── block_04_input_output/
+│   │   ├── __init__.py
+│   │   ├── exercise_1.py                    ← f-strings
+│   │   ├── exercise_2.py                    ← Suma y promedio
+│   │   ├── exercise_3.py                    ← Concatenación sin conversión
+│   │   └── menu.py
+│   │
+│   ├── block_05_conditionals/
+│   │   ├── __init__.py
+│   │   ├── exercise_1.py                    ← Par o impar
+│   │   ├── exercise_2.py                    ← Calificación por letra
+│   │   ├── exercise_3.py                    ← Sistema de login
+│   │   └── menu.py
+│   │
+│   ├── block_06_loops/
+│   │   ├── __init__.py
+│   │   ├── exercise_1.py                    ← While del 1 al 10
+│   │   ├── exercise_2.py                    ← enumerate() con frutas
+│   │   ├── exercise_3.py                    ← List comprehension
+│   │   └── menu.py
+│   │
+│   ├── block_07_functions/
+│   │   ├── __init__.py
+│   │   ├── exercise_1.py                    ← Doble de un número
+│   │   ├── exercise_2.py                    ← Suma con *args
+│   │   ├── exercise_3.py                    ← Factorial recursivo
+│   │   └── menu.py
+│   │
+│   ├── block_08_lists/
+│   │   ├── __init__.py
+│   │   ├── exercise_1.py                    ← append() y sort()
+│   │   ├── exercise_2.py                    ← sum(), max(), min()
+│   │   ├── exercise_3.py                    ← Referencia vs copia
+│   │   └── menu.py
+│   │
+│   ├── block_09_tuples/
+│   │   ├── __init__.py
+│   │   ├── exercise_1.py                    ← Tupla inmutable
+│   │   ├── exercise_2.py                    ← Unpacking
+│   │   ├── exercise_3.py                    ← Recorrer coordenadas
+│   │   └── menu.py
+│   │
+│   ├── block_10_dictionaries/
+│   │   ├── __init__.py
+│   │   ├── exercise_1.py                    ← Acceso con [] y get()
+│   │   ├── exercise_2.py                    ← Iterar con items()
+│   │   ├── exercise_3.py                    ← Referencia vs copia
+│   │   └── menu.py
+│   │
+│   ├── block_11_sets/
+│   │   ├── __init__.py
+│   │   ├── exercise_1.py                    ← Unión, intersección, diferencia
+│   │   ├── exercise_2.py                    ← Eliminar duplicados
+│   │   ├── exercise_3.py                    ← Diferencia simétrica
+│   │   └── menu.py
+│   │
+│   ├── block_12_exceptions/
+│   │   ├── __init__.py
+│   │   ├── exercise_1.py                    ← ValueError
+│   │   ├── exercise_2.py                    ← IndexError
+│   │   ├── exercise_3.py                    ← ZeroDivisionError
+│   │   └── menu.py
+│   │
+│   ├── block_13_decorators/
+│   │   ├── __init__.py
+│   │   ├── exercise_1.py                    ← Decorador log
+│   │   ├── exercise_2.py                    ← Validar positivo
+│   │   ├── exercise_3.py                    ← @log en función suma
+│   │   └── menu.py
+│   │
+│   ├── block_14_unpacking/
+│   │   ├── __init__.py
+│   │   ├── exercise_1.py                    ← Desempaquetar tupla
+│   │   ├── exercise_2.py                    ← *args en función
+│   │   ├── exercise_3.py                    ← Combinar dicts con **
+│   │   └── menu.py
+│   │
+│   ├── block_15_higher_order/
+│   │   ├── __init__.py
+│   │   ├── exercise_1.py                    ← map()
+│   │   ├── exercise_2.py                    ← filter()
+│   │   ├── exercise_3.py                    ← reduce()
+│   │   └── menu.py
+│   │
+│   ├── block_16_files_json/
+│   │   ├── __init__.py
+│   │   ├── exercise_1.py                    ← Escribir y leer JSON
+│   │   ├── exercise_2.py                    ← Guardar diccionario
+│   │   ├── exercise_3.py                    ← Lista de usuarios
+│   │   └── menu.py
+│   │
+│   ├── block_17_mixins/
+│   │   ├── __init__.py
+│   │   ├── exercise_1.py                    ← PromedioMixin
+│   │   ├── exercise_2.py                    ← ValidacionMixin
+│   │   ├── exercise_3.py                    ← ExportarMixin
+│   │   └── menu.py
+│   │
+│   └── exercises_AI/                        ← Ejercicios propuestos con apoyo de IA
+│       ├── __init__.py
+│       ├── menu.py
+│       ├── block_00_intro/
+│       │   ├── __init__.py
+│       │   └── exercise.py
+│       ├── block_01_constructor/
+│       │   ├── __init__.py
+│       │   └── exercise.py
+│       ├── block_02_variables/
+│       │   ├── __init__.py
+│       │   └── exercise.py
+│       ├── block_03_operators/
+│       │   ├── __init__.py
+│       │   └── exercise.py
+│       ├── block_04_input_output/
+│       │   ├── __init__.py
+│       │   └── exercise.py
+│       ├── block_05_conditionals/
+│       │   ├── __init__.py
+│       │   └── exercise.py
+│       ├── block_06_loops/
+│       │   ├── __init__.py
+│       │   └── exercise.py
+│       ├── block_07_functions/
+│       │   ├── __init__.py
+│       │   └── exercise.py
+│       ├── block_08_lists/
+│       │   ├── __init__.py
+│       │   └── exercise.py
+│       ├── block_09_tuples/
+│       │   ├── __init__.py
+│       │   └── exercise.py
+│       ├── block_10_dictionaries/
+│       │   ├── __init__.py
+│       │   └── exercise.py
+│       ├── block_11_sets/
+│       │   ├── __init__.py
+│       │   └── exercise.py
+│       ├── block_12_exceptions/
+│       │   ├── __init__.py
+│       │   └── exercise.py
+│       ├── block_13_decorators/
+│       │   ├── __init__.py
+│       │   └── exercise.py
+│       ├── block_14_unpacking/
+│       │   ├── __init__.py
+│       │   └── exercise.py
+│       ├── block_15_higher_order/
+│       │   ├── __init__.py
+│       │   └── exercise.py
+│       ├── block_16_files_json/
+│       │   ├── __init__.py
+│       │   └── exercise.py
+│       └── block_17_mixins/
+│           ├── __init__.py
+│           └── exercise.py
 │
 ├── data/
-│   ├── ejercicio1.json
-│   ├── ejercicio2.json
-│   ├── ejercicio3.json
-│   └── inventory.json
+│   ├── exercise_1_bl16.json                 ← Generado por bloque 16, ejercicio 1
+│   ├── exercise_1_bl16.txt                  ← Versión texto del ejercicio 1
+│   ├── exercise_2_bl16.json                 ← Generado por bloque 16, ejercicio 2
+│   ├── exercise_3_bl16.json                 ← Generado por bloque 16, ejercicio 3
+│   ├── extra_inventory_16IA.json            ← Inventario generado por ejercicio IA bloque 16
+│   ├── report_17_IA.csv                     ← Reporte CSV generado por ejercicio IA bloque 17
+│   ├── report_17_IA.json                    ← Reporte JSON generado por ejercicio IA bloque 17
+│   ├── report_products_17.csv               ← Reporte CSV generado por bloque 17
+│   └── report_products_17.json              ← Reporte JSON generado por bloque 17
 │
 └── ai_documentation/
-    └── prompts_used.md
-```
+    ├── __init__.py
+    └── README.md                            ← Prompts usados por bloque
 
 ---
 
